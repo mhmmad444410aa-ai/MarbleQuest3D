@@ -2,9 +2,9 @@ extends Node3D
 
 const SAVE = "user://quest.cfg"
 const WORDS = {
- "en": ["Marble Quest 3D", "Sky Crossing • Prototype", "Roll with the pad. Collect 3 orbs, reach the flag.", "Orbs", "Falls", "Time", "Restart", "Brake", "Crossing complete", "Play again", "Checkpoint", "Assets missing", "Best"],
- "ar": ["مغامرة الكرة ثلاثية الأبعاد", "عبور السماء • نموذج تجريبي", "حرّك الكرة باللوحة. اجمع ٣ كرات مضيئة ثم بلغ العلم.", "الكرات", "السقوط", "الوقت", "إعادة", "فرامل", "اكتمل العبور", "العب مجدداً", "نقطة حفظ", "الأصول مفقودة", "الأفضل"],
- "pt": ["Marble Quest 3D", "Travessia Celeste • Protótipo", "Mova a bola pelo controle. Colete 3 orbes e alcance a bandeira.", "Orbes", "Quedas", "Tempo", "Reiniciar", "Freio", "Travessia concluída", "Jogar novamente", "Ponto salvo", "Recursos ausentes", "Melhor"]
+ "en": ["Marble Quest 3D", "Sky Crossing", "Roll with the pad. Collect 3 orbs, reach the flag.", "Orbs", "Falls", "Time", "Restart", "Brake", "Crossing complete", "Play again", "Checkpoint", "Assets missing", "Best"],
+ "ar": ["مغامرة الكرة ثلاثية الأبعاد", "عبور السماء", "حرّك الكرة باللوحة. اجمع ٣ كرات مضيئة ثم بلغ العلم.", "الكرات", "السقوط", "الوقت", "إعادة", "فرامل", "اكتمل العبور", "العب مجدداً", "نقطة حفظ", "الأصول مفقودة", "الأفضل"],
+ "pt": ["Marble Quest 3D", "Travessia Celeste", "Mova a bola pelo controle. Colete 3 orbes e alcance a bandeira.", "Orbes", "Quedas", "Tempo", "Reiniciar", "Freio", "Travessia concluída", "Jogar novamente", "Ponto salvo", "Recursos ausentes", "Melhor"]
 }
 var lang = "en"
 var packed: Dictionary = {}
@@ -143,9 +143,9 @@ const SKIN_NAMES = {
  "pt":["Jade","Dourada","Ametista","Gelo","Rubi","Safira","Esmeralda","Obsidiana","Cristal","Cobre","Mármore","Galáxia"]
 }
 const MORE = {
- "en":["LEVELS","ACHIEVEMENTS","SOUND","VOLUME","SENSITIVITY","FRAME RATE","RESET SETTINGS","PRIVACY & ABOUT","Offline game. Saves stay on this device. No ads or accounts in this build.","Courses completed","Best time","Preview","Next","Previous","Sky Crossing","First victory","Coins earned","Not yet unlocked"],
- "ar":["المراحل","الإنجازات","الصوت","مستوى الصوت","الحساسية","معدل الإطارات","استعادة الإعدادات","الخصوصية وحول اللعبة","لعبة دون إنترنت. الحفظ على جهازك. لا إعلانات أو حسابات في هذه النسخة.","المراحل المكتملة","أفضل وقت","معاينة","التالي","السابق","عبور السماء","الفوز الأول","النقاط المكتسبة","لم تُفتح بعد"],
- "pt":["FASES","CONQUISTAS","SOM","VOLUME","SENSIBILIDADE","QUADROS POR SEGUNDO","RESTAURAR AJUSTES","PRIVACIDADE E SOBRE","Jogo offline. Dados no dispositivo. Sem anúncios ou contas nesta versão.","Fases concluídas","Melhor tempo","Prévia","Próxima","Anterior","Travessia Celeste","Primeira vitória","Pontos ganhos","Ainda bloqueada"]
+ "en":["LEVELS","ACHIEVEMENTS","SOUND","VOLUME","SENSITIVITY","FRAME RATE","RESET SETTINGS","PRIVACY & ABOUT","Offline gameplay. Progress stays on this device. No account is required. This version includes non-personalized Petal Ads when permitted. See the privacy policy for details.","Courses completed","Best time","Preview","Next","Previous","Sky Crossing","First victory","Coins earned","Not yet unlocked"],
+ "ar":["المراحل","الإنجازات","الصوت","مستوى الصوت","الحساسية","معدل الإطارات","استعادة الإعدادات","الخصوصية وحول اللعبة","اللعب دون إنترنت، والتقدم محفوظ على جهازك، ولا يلزم حساب. يتضمن هذا الإصدار إعلانات Petal Ads غير مخصصة عند السماح بها. راجع سياسة الخصوصية للتفاصيل.","المراحل المكتملة","أفضل وقت","معاينة","التالي","السابق","عبور السماء","الفوز الأول","النقاط المكتسبة","لم تُفتح بعد"],
+ "pt":["FASES","CONQUISTAS","SOM","VOLUME","SENSIBILIDADE","QUADROS POR SEGUNDO","RESTAURAR AJUSTES","PRIVACIDADE E SOBRE","Jogo offline, progresso no dispositivo e sem conta. Esta versão inclui anúncios não personalizados da Petal Ads quando permitidos. Consulte a política de privacidade.","Fases concluídas","Melhor tempo","Prévia","Próxima","Anterior","Travessia Celeste","Primeira vitória","Pontos ganhos","Ainda bloqueada"]
 }
 var sound_on = true
 var sound_volume = 0.7

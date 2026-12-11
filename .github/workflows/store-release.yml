@@ -14,6 +14,20 @@ jobs:
       GODOT_VERSION: 4.6.3
     steps:
       - uses: actions/checkout@v4
+      - name: Verify in-app advertising disclosures
+        run: |
+          python3 - <<'CHECK_DISCLOSURES'
+          import ast
+          from pathlib import Path
+          source = Path('scripts/quest.gd').read_text()
+          about = ast.literal_eval(source.split('const MORE = ', 1)[1].split('\nvar sound_on', 1)[0])
+          assert 'class MarbleAds' in Path('tools/android/MarbleAds.java').read_text()
+          for language in ('en', 'ar', 'pt'):
+              assert 'Petal Ads' in about[language][8], language
+          for claim in ('No ads or accounts', 'لا إعلانات أو حسابات', 'Sem anúncios ou contas'):
+              assert claim not in source, claim
+          print('ADVERTISING_DISCLOSURES_OK')
+          CHECK_DISCLOSURES
       - name: Require permanent signing secrets and accessible privacy policy
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -126,8 +140,8 @@ jobs:
           grep -Fq 'Signer #1 certificate SHA-256 digest: 4770a2920faf64fa7a3d285e1b93513e840ce0c0cda13cc2541bf7e424135a09' build/certificate.txt
           "$bt/aapt" dump badging build/MarbleQuest3D-release.apk > build/badging.txt
           grep -Fq "package: name='$expected'" build/badging.txt
-          grep -Fq "versionCode='15'" build/badging.txt
-          grep -Fq "versionName='1.7.2'" build/badging.txt
+          grep -Fq "versionCode='16'" build/badging.txt
+          grep -Fq "versionName='1.7.3'" build/badging.txt
           grep -Fq "uses-permission: name='android.permission.INTERNET'" build/badging.txt
           if grep -Eq "uses-permission: name='android.permission.ACCESS_(FINE|COARSE|BACKGROUND)_LOCATION'" build/badging.txt; then echo "::error::Unexpected location permission"; exit 1; fi
           "$bt/aapt" dump xmltree build/MarbleQuest3D-release.apk AndroidManifest.xml > build/manifest.txt
@@ -198,6 +212,6 @@ jobs:
           mv MarbleQuest3D-release.apk MarbleQuest3D.apk
           unzip -tq MarbleQuest3D.apk
           sha256sum MarbleQuest3D.apk > SHA256SUMS.txt
-          tag="store-candidate-1.7.2-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$tag" MarbleQuest3D.apk SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "Marble Quest 3D 1.7.2 - signed store candidate" --notes "Permanent signing secrets used. Petal Ads Banner and Interstitial, non-personalized requests. Automated checks passed; install and visual/device testing required before submission. Privacy: https://github.com/mhmmad444410aa-ai/MarbleQuest3D/blob/main/docs/PRIVACY.md"
+          tag="store-candidate-1.7.3-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" MarbleQuest3D.apk SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "Marble Quest 3D 1.7.3 - signed store candidate" --notes "Permanent signing secrets used. Petal Ads Banner and Interstitial, non-personalized requests. Automated checks passed; install and visual/device testing required before submission. Privacy: https://github.com/mhmmad444410aa-ai/MarbleQuest3D/blob/main/docs/PRIVACY.md"
           gh release view "$tag" --json url,assets

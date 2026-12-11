@@ -1,2 +1,4 @@
-# Store Release 1.7.2
+# Store Release 1.7.3
 Permanent signing secrets and certificate unchanged. Build uses Godot 4.6.3 Android Gradle template with Petal Ads 3.4.91.300. Banner on level selection; interstitial on completed levels after three wins, at least 120 seconds between shown ads. No startup choice. Consent check fails closed; unknown required consent results in no ads. Nonpersonalized and W content only. Interstitial video starts muted. Configure category exclusions in Petal Ads console separately; client rating cannot guarantee religious compliance. No location permission. Use official test IDs only in separate test builds; never click live ads in testing. Device testing still required. Privacy: https://github.com/mhmmad444410aa-ai/MarbleQuest3D/blob/main/docs/PRIVACY.md
+
+Version 1.7.3 corrects the in-game About text in English, Arabic and Brazilian Portuguese to disclose the advertising already included since 1.7.2. Legacy prototype headings are updated. The package name and permanent signing certificate are preserved.

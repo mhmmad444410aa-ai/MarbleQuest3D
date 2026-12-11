@@ -2,7 +2,7 @@
 
 A portrait 3D marble adventure for Android. Guide a rolling marble across floating courses, collect glowing orbs and reach the finish flag.
 
-## Current version: 1.7.2
+## Current version: 1.7.3
 
 - 24 courses with different routes, scenery and hazards.
 - Moving obstacles, wind zones, checkpoints and optional bonus paths.
@@ -16,9 +16,9 @@ A portrait 3D marble adventure for Android. Guide a rolling marble across floati
 
 ## Android release
 
-Package: `com.mhmmad.marblequest3d`  
-Version: `1.7.2` · version code: `15`  
-Minimum Android: 7.0 · target SDK: 36  
+Package: `com.mhmmad.marblequest3d`
+Version: `1.7.3` · version code: `16`
+Minimum Android: 7.0 · target SDK: 36
 Supported architectures: arm64-v8a and armeabi-v7a.
 
 The **Store Release APK (stable signing)** workflow produces the permanently signed `MarbleQuest3D-release.apk` in the **MarbleQuest3D-signed-release** artifact. The production certificate SHA-256 is:
